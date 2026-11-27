@@ -135,9 +135,10 @@ footer a{color:#fff;font-weight:700}
 .rcard .dealrow{margin-top:auto;padding-top:10px}
 .icobtn svg{width:17px;height:17px;flex:0 0 auto}
 .model{font-size:20px;line-height:1.25}
-@media(max-width:560px){.rcard{flex-basis:84vw}}
+@media(max-width:560px){.rcard{flex-basis:calc(100vw - 40px)}}
 @keyframes scrollx{to{transform:translateX(calc(-50% - 9px))}}
 .cards.play{animation:scrollx 44s linear infinite}
+@media(max-width:560px){.cards.play{animation:none}}
 .cards-viewport:hover .cards.play{animation-play-state:paused}
 #chatFab{position:fixed;left:18px;bottom:18px;z-index:60;background:#0b3d2a;color:#fff;border:none;border-radius:999px;padding:11px 18px 11px 14px;font-weight:800;font-size:14px;box-shadow:0 10px 26px rgba(6,35,26,.35);cursor:pointer;display:flex;gap:8px;align-items:center;font-family:inherit}
 #chatTeaser{position:fixed;left:18px;bottom:76px;z-index:60;background:#fff;color:#0b3d2a;font-weight:800;font-size:13.5px;padding:9px 14px;border-radius:14px 14px 14px 4px;box-shadow:0 10px 26px rgba(6,35,26,.25);cursor:pointer;opacity:0;pointer-events:none;transform:translateY(6px);transition:.35s}
@@ -162,7 +163,7 @@ footer a{color:#fff;font-weight:700}
 .icobtn.watch{background:#fff;border:1.5px solid #e4e9e5;color:#1a1a1a}
 .icobtn.watch:hover{border-color:#ff0000}
 .stripwrap{position:relative}
-.cards-wrap{width:max-content;will-change:transform}
+.cards-wrap{width:max-content;will-change:transform;transition:transform .5s ease}
 .strip-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:44px;height:44px;border-radius:50%;border:0;background:rgba(6,35,26,.65);color:#fff;font-size:28px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
 .strip-arrow:hover{background:rgba(6,35,26,.92)}
 .strip-prev{left:6px}.strip-next{right:6px}
@@ -461,6 +462,9 @@ gtag('config','G-8NL7W4S244');
       <label>Mobile number
         <input type="tel" id="eqPhone" placeholder="Enter your 10-digit mobile number" inputmode="tel" autocomplete="tel">
       </label>
+      <label>Quantity
+        <input type="number" id="eqQty" value="1" min="1" step="1" inputmode="numeric" placeholder="How many units do you need?">
+      </label>
       <label>Describe your requirement
         <textarea id="eqReq" rows="3" placeholder="I would like to..."></textarea>
       </label>
@@ -563,11 +567,12 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){closePrevie
   }
     var wrap=document.getElementById('cardsWrap'), off=0, pt2;
     function cardStep(){ var c=track.querySelector('.rcard'); return c?c.offsetWidth+18:348; }
-    function setW(){ return track.offsetWidth/2+9; }
+    function setW(){ return cardStep()*track.querySelectorAll('.rcard').length/2; }
     function shiftStrip(d){ if(!track)return; var step=cardStep(), rep=setW(); off=((off+d*step)%rep+rep)%rep; if(wrap)wrap.style.transform='translateX('+(-off)+'px)'; if(vp){ vp.classList.add('paused'); clearTimeout(pt2); pt2=setTimeout(function(){ vp.classList.remove('paused'); },5000); } }
     var sp=document.querySelector('.strip-prev'), sn=document.querySelector('.strip-next');
     if(sp)sp.addEventListener('click',function(){ shiftStrip(-1); });
     if(sn)sn.addEventListener('click',function(){ shiftStrip(1); });
+    if(window.matchMedia && window.matchMedia('(max-width:560px)').matches){ setInterval(function(){ shiftStrip(1); },4500); }
   setTimeout(function(){ var t=document.getElementById('chatTeaser'); if(t && !document.getElementById('chatPanel').classList.contains('open')) t.classList.add('show'); },5000);
 })();
 var nettyGreeted=false;
@@ -706,10 +711,12 @@ document.addEventListener('click',function(e){
     var name=document.getElementById('eqName').value.trim();
     var phone=document.getElementById('eqPhone').value.replace(/\D/g,'').replace(/^91/,'');
     var req=document.getElementById('eqReq').value.trim();
+    var qty=parseInt(document.getElementById('eqQty').value,10);
+    if(!qty||qty<1){alert('Please enter a quantity of 1 or more.');document.getElementById('eqQty').focus();return;}
     if(!name){alert('Please enter your name.');document.getElementById('eqName').focus();return;}
     if(phone.length!==10){alert('Please enter a valid 10-digit mobile number.');document.getElementById('eqPhone').focus();return;}
     if(!req)req='I would like to enquire about a refurbished laptop.';
-    var msg='Hi Netcom Computers, I am '+name+' ('+phone+'). My requirement: '+req;
+    var msg='Hi Netcom Computers, I am '+name+' ('+phone+'). My requirement: '+req+' Quantity: '+qty+'.';
     if(typeof gtag==='function')gtag('event','enquiry_submit',{event_label:'whatsapp_form'});
     window.open('https://wa.me/917982800560?text='+encodeURIComponent(msg),'_blank');
   });
