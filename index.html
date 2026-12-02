@@ -851,6 +851,9 @@ document.addEventListener('click',function(e){
     if(!qty||qty<1){alert('Please enter a quantity of 1 or more.');document.getElementById('eqQty').focus();return;}
     if(!name){alert('Please enter your name.');document.getElementById('eqName').focus();return;}
     if(phone.length!==10){alert('Please enter a valid 10-digit mobile number.');document.getElementById('eqPhone').focus();return;}
+    /* Junk-number checks (free, no OTP): a real Indian mobile starts with 6-9 and is
+       not all one digit, not a straight sequence, not one 2-digit block repeated. */
+    if(!/^[6-9]/.test(phone)||/^(\d)\1{9}$/.test(phone)||phone==='0123456789'||phone==='1234567890'||phone==='9876543210'||/^(\d{2})\1{4}$/.test(phone)){alert('Please enter a valid mobile number.');document.getElementById('eqPhone').focus();return;}
     if(!req)req='I would like to enquire about a refurbished laptop.';
     var msg='Hi Netcom Computers, I am '+name+' ('+phone+'). My requirement: '+req+' Quantity: '+qty+'.';
     if(typeof gtag==='function')gtag('event','enquiry_submit',{event_label:'whatsapp_form'});
