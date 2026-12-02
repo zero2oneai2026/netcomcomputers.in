@@ -855,14 +855,14 @@ document.addEventListener('click',function(e){
     var msg='Hi Netcom Computers, I am '+name+' ('+phone+'). My requirement: '+req+' Quantity: '+qty+'.';
     if(typeof gtag==='function')gtag('event','enquiry_submit',{event_label:'whatsapp_form'});
     window.open('https://wa.me/917982800560?text='+encodeURIComponent(msg),'_blank');
-    /* Also email a copy of the enquiry to sales2netcom@gmail.com via FormSubmit (free, no backend).
+    /* Also email a copy of the enquiry to sales4netcom@gmail.com via FormSubmit (free, no backend).
        Fire-and-forget: WhatsApp is the primary path; an email failure must never block it.
        First submission triggers a one-time activation email to that inbox — click it once. */
     try{
       var stamp=new Date();
       var p2=function(n){return (n<10?'0':'')+n;};
       var uid=stamp.getFullYear()+p2(stamp.getMonth()+1)+p2(stamp.getDate())+'-'+p2(stamp.getHours())+p2(stamp.getMinutes())+p2(stamp.getSeconds())+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
-      fetch('https://formsubmit.co/ajax/sales2netcom@gmail.com',{
+      fetch('https://formsubmit.co/ajax/sales4netcom@gmail.com',{
         method:'POST',
         headers:{'Content-Type':'application/json','Accept':'application/json'},
         body:JSON.stringify({
