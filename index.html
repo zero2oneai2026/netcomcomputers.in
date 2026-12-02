@@ -857,11 +857,16 @@ document.addEventListener('click',function(e){
     window.open('https://wa.me/917982800560?text='+encodeURIComponent(msg),'_blank');
     /* Also email a copy of the enquiry to sales4netcom@gmail.com via FormSubmit (free, no backend).
        Fire-and-forget: WhatsApp is the primary path; an email failure must never block it.
-       First submission triggers a one-time activation email to that inbox — click it once. */
+       NOTE: FormSubmit sends the mail itself, so Gmail shows the sender as "FormSubmit" —
+       their docs offer no way to change the From name on the free plan. The subject line
+       carries "Website Order Query - <Model>" instead, so each mail is recognisable at a glance. */
     try{
       var stamp=new Date();
       var p2=function(n){return (n<10?'0':'')+n;};
       var uid=stamp.getFullYear()+p2(stamp.getMonth()+1)+p2(stamp.getDate())+'-'+p2(stamp.getHours())+p2(stamp.getMinutes())+p2(stamp.getSeconds())+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+      var model='General';
+      var mm=req.match(/^I want to order the ([^(]+?)\s*\(/);
+      if(mm)model=mm[1].trim();
       fetch('https://formsubmit.co/ajax/sales4netcom@gmail.com',{
         method:'POST',
         headers:{'Content-Type':'application/json','Accept':'application/json'},
@@ -870,9 +875,10 @@ document.addEventListener('click',function(e){
           name:name,
           phone:phone,
           quantity:String(qty),
+          model:model,
           requirement:req,
           message:msg,
-          _subject:'Website enquiry '+uid+' — '+name+' ('+phone+')',
+          _subject:'Website Order Query - '+model+' - '+name+' ('+phone+') - '+uid,
           _template:'table',
           _captcha:'false'
         })
