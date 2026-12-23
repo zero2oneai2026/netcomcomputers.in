@@ -92,7 +92,7 @@ if(SHEET_CSV_URL){
     var rows=parseCsv(text);
     if(rows.length<2)return; // keep "publishing soon" if sheet is empty
     var head=rows[0],body=rows.slice(1);
-    var cols=head.map(function(h,i){return i;}).filter(function(i){return !/qty|quantity|price|cost|rate/i.test(head[i]);});
+    var cols=head.map(function(h,i){return i;}).filter(function(i){return !/price|cost|rate/i.test(head[i]);});
     // Sort: brand, model, processor, RAM, storage (user rule 2026-12-23)
     function colIdx(re){for(var i=0;i<head.length;i++)if(re.test(head[i]))return i;return -1;}
     var iModel=colIdx(/model/i), iCpu=colIdx(/cpu|processor/i), iRam=colIdx(/ram/i), iStore=colIdx(/hdd|ssd|storage/i);
