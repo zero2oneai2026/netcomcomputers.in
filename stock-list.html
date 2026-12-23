@@ -95,11 +95,12 @@ if(SHEET_CSV_URL){
     var cols=head.map(function(h,i){return i;}).filter(function(i){return !/price|cost|rate/i.test(head[i]);});
     // Sort: brand, model, processor, RAM, storage (user rule 2026-12-23)
     function colIdx(re){for(var i=0;i<head.length;i++)if(re.test(head[i]))return i;return -1;}
-    var iModel=colIdx(/model/i), iCpu=colIdx(/cpu|processor/i), iRam=colIdx(/ram/i), iStore=colIdx(/hdd|ssd|storage/i);
+    var iModel=colIdx(/model/i), iCpu=colIdx(/cpu|processor/i), iRam=colIdx(/ram/i), iStore=colIdx(/hdd|ssd|storage/i), iQty=colIdx(/qty|quantity/i);
     function num(v){var m=String(v||"").match(/[0-9]+/);return m?parseInt(m[0],10):0;}
     function brand(v){return String(v||"").trim().split(/\s+/)[0].toLowerCase();}
     body.sort(function(a,b){
-      var d=brand(a[iModel]).localeCompare(brand(b[iModel])); if(d)return d;
+      var d=num(b[iQty])-num(a[iQty]); if(d)return d;
+      d=brand(a[iModel]).localeCompare(brand(b[iModel])); if(d)return d;
       d=String(a[iModel]||"").trim().replace(/\s+/g," ").toLowerCase().localeCompare(String(b[iModel]||"").trim().replace(/\s+/g," ").toLowerCase()); if(d)return d;
       d=String(a[iCpu]||"").localeCompare(String(b[iCpu]||"")); if(d)return d;
       d=num(a[iRam])-num(b[iRam]); if(d)return d;
