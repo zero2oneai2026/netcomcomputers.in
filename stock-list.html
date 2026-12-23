@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Available Stock List | Netcom Computers, Nehru Place</title>
+<meta name="description" content="Live available stock of refurbished laptops at Netcom Computers, Nehru Place, New Delhi. Updated by our stock team. Prices on WhatsApp.">
+<link rel="icon" href="favicon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8NL7W4S244"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-8NL7W4S244');gtag('event','stock_list_view');</script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Arial,Helvetica,sans-serif;background:#f4f7f5;color:#14301f}
+  .head{background:#0b3d2a;color:#fff;padding:26px 20px}
+  .head .wrap,.wrap{max-width:860px;margin:0 auto}
+  .head h1{font-size:28px;letter-spacing:.5px}
+  .head .sub{color:#cfe3d6;margin-top:4px;font-size:15px}
+  .head .tag{color:#e8b93e;font-weight:bold;margin-top:8px;font-size:16px}
+  .wrap{padding:24px 20px 40px}
+  h2{font-size:26px;color:#0b3d2a}
+  .meta{color:#5a6b60;margin:6px 0 18px;font-size:14px}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 10px rgba(11,61,42,.12)}
+  th{background:#0b3d2a;color:#fff;text-align:left;padding:12px 14px;font-size:15px}
+  td{padding:11px 14px;border-top:1px solid #e3ece6;font-size:15px;vertical-align:top}
+  tr:nth-child(even) td{background:#f2f7f4}
+  .note{margin:18px 0;color:#5a6b60;font-size:14px}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+  .btn{display:inline-block;padding:13px 20px;border-radius:8px;text-decoration:none;font-weight:bold;font-size:15px}
+  .btn-wa{background:#1faa55;color:#fff}
+  .btn-gold{background:#e8b93e;color:#0b3d2a}
+  .foot{background:#0b3d2a;color:#cfe3d6;padding:20px;font-size:14px}
+  .foot .gold{color:#e8b93e;font-weight:bold}
+  .soon{background:#fff;border-radius:10px;padding:34px 24px;box-shadow:0 2px 10px rgba(11,61,42,.12)}
+  .soon h2{font-size:30px;margin-bottom:12px}
+  .soon p{color:#5a6b60;font-size:16px;line-height:1.55}
+  .soon .thanks{color:#0b3d2a;font-weight:bold;font-size:17px;margin-top:14px}
+  @media(max-width:560px){.head h1{font-size:23px}h2{font-size:22px}td,th{padding:10px;font-size:14px}}
+</style>
+</head>
+<body>
+<div class="head"><div class="wrap">
+  <h1>NETCOM COMPUTERS</h1>
+  <div class="sub">Nehru Place, New Delhi</div>
+  <div class="tag">Why Pay More? Go Refurbished, Go Smart!</div>
+</div></div>
+
+<div class="wrap">
+  <div id="content">
+    <div class="soon">
+      <h2>New Stock List publishing soon!</h2>
+      <p>We are updating our available stock list. Meanwhile, tell us what you need on WhatsApp and we will confirm availability and today's price right away.</p>
+      <p class="thanks">Thank you for visiting.</p>
+    </div>
+  </div>
+  <div class="cta">
+    <a class="btn btn-wa" href="https://wa.me/917982800560?text=Hi%20Netcom%20Computers%2C%20please%20share%20today%27s%20price%20and%20availability.">Retail WhatsApp: 79828 00560</a>
+    <a class="btn btn-gold" href="https://wa.me/919868170111">Bulk &amp; Dealers: 98681 70111</a>
+  </div>
+  <p class="note">All laptops refurbished · All quality checks passed · 30-day warranty · PAN India delivery · Prices on WhatsApp. Stock changes fast — please confirm availability before visiting.</p>
+</div>
+
+<div class="foot"><div class="wrap">
+  <span class="gold">30-day warranty · PAN India delivery · Prices on WhatsApp</span><br>
+  505, 5th Floor, Building No. 59, Shakuntala Building, Nehru Place, New Delhi · netcomcomputers.in
+</div></div>
+
+<script>
+// Published-to-web CSV link of the stock team's Google Sheet (public tab only).
+// Empty = show the "publishing soon" message above.
+var SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTvGQlBcgMal-kCO4SIHFY5fw3SA7TSJQQxhNoqDwYN39XWBiu0MnM2LpvAtBUwDTtw_kCHJR1nvd-I/pub?gid=0&single=true&output=csv";
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function parseCsv(text){
+  var rows=[],row=[],cur="",q=false;
+  for(var i=0;i<text.length;i++){var c=text[i];
+    if(q){if(c=='"'){if(text[i+1]=='"'){cur+='"';i++;}else q=false;}else cur+=c;}
+    else if(c=='"')q=true;
+    else if(c==","){row.push(cur);cur="";}
+    else if(c=="\n"||c=="\r"){if(c=="\r"&&text[i+1]=="\n")i++;row.push(cur);cur="";if(row.join("").trim()!=="")rows.push(row);row=[];}
+    else cur+=c;}
+  if(cur!==""||row.length){row.push(cur);if(row.join("").trim()!=="")rows.push(row);}
+  return rows;
+}
+if(SHEET_CSV_URL){
+  fetch(SHEET_CSV_URL).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
+  .then(function(text){
+    var rows=parseCsv(text);
+    if(rows.length<2)return; // keep "publishing soon" if sheet is empty
+    var head=rows[0],body=rows.slice(1);
+    var cols=head.map(function(h,i){return i;}).filter(function(i){return !/qty|quantity|price|cost|rate/i.test(head[i]);});
+    var html="<h2>Available Stock List</h2><p class='meta'>Live from our stock team · "+body.length+" models available · All laptops refurbished · All quality checks passed</p><table><tr>";
+    cols.forEach(function(i){html+="<th>"+esc(head[i])+"</th>";});
+    html+="</tr>";
+    body.forEach(function(r){html+="<tr>";cols.forEach(function(i){html+="<td>"+esc((r[i]||"").trim())+"</td>";});html+="</tr>";});
+    html+="</table>";
+    document.getElementById("content").innerHTML=html;
+  }).catch(function(){/* keep the "publishing soon" message */});
+}
+</script>
+</body>
+</html>
