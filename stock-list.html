@@ -34,11 +34,15 @@
   .soon h2{font-size:30px;margin-bottom:12px}
   .soon p{color:#5a6b60;font-size:16px;line-height:1.55}
   .soon .thanks{color:#0b3d2a;font-weight:bold;font-size:17px;margin-top:14px}
+  .head{position:relative}
+  .pdf-btn{position:absolute;top:18px;right:18px;background:#e8b93e;color:#0b3d2a;font-weight:bold;text-decoration:none;padding:10px 16px;border-radius:999px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+  .pdf-btn:hover{background:#f2c94c}
+  @media(max-width:560px){.pdf-btn{top:12px;right:12px;padding:8px 12px;font-size:13px}}
   @media(max-width:560px){.head h1{font-size:23px}h2{font-size:22px}td,th{padding:10px;font-size:14px}}
 </style>
 </head>
 <body>
-<div class="head"><div class="wrap">
+<div class="head"><a class="pdf-btn" href="stock-list.pdf" download onclick="if(window.gtag)gtag('event','stock_list_pdf_download')">⬇ PDF</a><div class="wrap">
   <h1>NETCOM COMPUTERS</h1>
   <div class="sub">Nehru Place, New Delhi</div>
   <div class="tag">Why Pay More? Go Refurbished, Go Smart!</div>
