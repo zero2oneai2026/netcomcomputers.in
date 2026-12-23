@@ -88,6 +88,18 @@ if(SHEET_CSV_URL){
     if(rows.length<2)return; // keep "publishing soon" if sheet is empty
     var head=rows[0],body=rows.slice(1);
     var cols=head.map(function(h,i){return i;}).filter(function(i){return !/qty|quantity|price|cost|rate/i.test(head[i]);});
+    // Sort: brand, model, processor, RAM, storage (user rule 2026-12-23)
+    function colIdx(re){for(var i=0;i<head.length;i++)if(re.test(head[i]))return i;return -1;}
+    var iModel=colIdx(/model/i), iCpu=colIdx(/cpu|processor/i), iRam=colIdx(/ram/i), iStore=colIdx(/hdd|ssd|storage/i);
+    function num(v){var m=String(v||"").match(/[0-9]+/);return m?parseInt(m[0],10):0;}
+    function brand(v){return String(v||"").trim().split(/\s+/)[0].toLowerCase();}
+    body.sort(function(a,b){
+      var d=brand(a[iModel]).localeCompare(brand(b[iModel])); if(d)return d;
+      d=String(a[iModel]||"").trim().toLowerCase().localeCompare(String(b[iModel]||"").trim().toLowerCase()); if(d)return d;
+      d=String(a[iCpu]||"").localeCompare(String(b[iCpu]||"")); if(d)return d;
+      d=num(a[iRam])-num(b[iRam]); if(d)return d;
+      return num(a[iStore])-num(b[iStore]);
+    });
     var html="<h2>Available Stock List</h2><p class='meta'>Live from our stock team · "+body.length+" models available · All laptops refurbished · All quality checks passed</p><table><tr>";
     cols.forEach(function(i){html+="<th>"+esc(head[i])+"</th>";});
     html+="</tr>";
